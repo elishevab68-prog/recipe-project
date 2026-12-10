@@ -3,9 +3,9 @@ const router = express.Router();
 
 const { createUser, login } = require('../controllers/userController');
 const { validate } = require('../middlewares/recipes.middleware'); 
-const { loginSchema } = require('../validations/userValidation');
+const { loginValidationSchema } = require('../validations/userValidation');
 
 router.post('/register', createUser);
-router.post('/login', validate(loginSchema, 'body'), login);
+router.post('/login', validate(loginValidationSchema, 'body'), login);
 
 module.exports = router;
