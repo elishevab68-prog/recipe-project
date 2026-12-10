@@ -20,7 +20,13 @@ const userSchema = new mongoose.Schema({
   Password:{
     type: String,    
     required: true    
-  }});
+  },
+  role: {
+    type: String,
+    enum: ['user', 'admin'],
+    default: 'user'
+  }
+});
 
 userSchema.pre('save', async function() {
     if (!this.isModified('Password')) { // אם הסיסמא לא השתנתה
