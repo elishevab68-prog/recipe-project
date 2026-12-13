@@ -18,8 +18,9 @@ const createUser = async (req, res) => {
     data: {
       id: user._id,
       UserName: user.UserName,
-      Email: user.Email
-    }
+      Email: user.Email,
+      role: user.role
+}
   });
 };
 
@@ -50,7 +51,8 @@ const login = async (req, res) => {
     data: {
       id: user._id,
       UserName: user.UserName,
-      Email: user.Email
+      Email: user.Email,
+      role: user.role
     }
   });
 };
