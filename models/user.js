@@ -21,12 +21,12 @@ const userSchema = new mongoose.Schema({
     type: String,    
     required: true    
   },
+
   role: {
     type: String,
-    enum: ['user', 'admin'],
+    enum: ['admin', 'user'],
     default: 'user'
-  }
-});
+}});
 
 userSchema.pre('save', async function() {
     if (!this.isModified('Password')) { // אם הסיסמא לא השתנתה

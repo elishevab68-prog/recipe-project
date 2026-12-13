@@ -1,15 +1,13 @@
-const checkPermission = (allowedRoles) => {
+const AppError = require('../utils/AppError');
 
-    const mdl = (req, res, next) => {
-        const userRole = req.user.role
-        if (allowedRoles.includes(userRole)) {
-            next();
+const checkPermission = (allowedRoles) => {
+    return (req, res, next) => {
+        if (!req.userData || !allowedRoles.includes(req.userData.role)) {
+            return next(new AppError('auth invalid', 403));
         }
-        else {
-            res.status(403).json({ message: "Access denied"  });
-        }
+
+        next();
     };
-    return mdl;
 };
 
 module.exports = checkPermission;

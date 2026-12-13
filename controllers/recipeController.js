@@ -73,12 +73,13 @@ const updateRecipeIngredients = async (req, res, next) => {
 
 const getRecipesByUser = async (req, res, next) => {
   try {
-    const userId = req.params.userId;
+    const userId = req.userData.userId;
 
     if (!isValidObjectId(userId))
       throw new AppError("user not found", 404);
 
-    const recipes = await Recipe.find({ CreateBy: userId }).populate('CreateBy', 'UserName Email');
+    const recipes = await Recipe.find({ CreateBy: userId })
+      .populate('CreateBy', 'UserName Email');
 
     res.status(200).json(recipes);
   } catch (error) {
@@ -88,7 +89,11 @@ const getRecipesByUser = async (req, res, next) => {
 
 const createRecipe = async (req, res, next) => {
   try {
-    const newRecipe = await Recipe.create(req.body);
+    const newRecipe = await Recipe.create({
+      ...req.body,
+      CreateBy: req.userData.userId
+    });
+
     res.status(201).json(newRecipe);
   } catch (error) {
     next(error);
